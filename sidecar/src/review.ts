@@ -41,6 +41,7 @@ export interface ReviewJob {
   lastOutputAt: string | null; // when the agent last said anything
   error: string | null;
   worktree: string | null; // the scratch directory — never a checkout
+  sessionId?: string; // Claude Code's session, pinned with --session-id, for "Continue in…"
   result: ReviewResult | null; // the skill's JSON, read after the run
   resultPath: string | null;
   posted: { reviewId: number; url: string; count: number; dropped: string[] } | null;
@@ -52,7 +53,7 @@ export interface ReviewJob {
 export interface Runner {
   name: string;
   /** Runs the review in `worktree`, calling `onChunk` as output arrives; resolves with the final text. */
-  run(input: { worktree: string; prompt: string; skill: string; token: string; model: string; signal: AbortSignal; onChunk: (text: string) => void }): Promise<string>;
+  run(input: { worktree: string; prompt: string; skill: string; token: string; model: string; sessionId?: string; signal: AbortSignal; onChunk: (text: string) => void }): Promise<string>;
 }
 
 const skillDirs = [
@@ -489,6 +490,8 @@ export function startReview(request: ReviewRequest, token: string, runner: Runne
     result: null,
     resultPath: null,
     posted: null,
+    // Claude Code takes the session's id up front, so "Continue in…" can resume it.
+    ...(runner.name === 'claude' ? { sessionId: crypto.randomUUID() } : {}),
   };
   jobs.set(job.id, job);
   const controller = new AbortController();
@@ -521,6 +524,7 @@ export function startReview(request: ReviewRequest, token: string, runner: Runne
         skill: request.skill ?? DEFAULT_SKILL,
         token,
         model: request.model ?? '',
+        sessionId: job.sessionId,
         signal: controller.signal,
         onChunk: (text) => {
           job.output += text;
