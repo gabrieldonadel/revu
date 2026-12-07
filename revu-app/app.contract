@@ -500,7 +500,7 @@ component Revu
   // chose to view (an earlier review); else the one this session started.
   // The started job counts only for the pull request it was started for;
   // a different PR's screen never borrows it (a flash of the old review).
-  derive startedId = match started { case some(s) => s.prId == detail.id ? s.id : "", case none => "" }
+  derive startedId = pending(started) ? "" : match started { case some(s) => s.prId == detail.id ? s.id : "", case none => "" }
   derive startedStamp = match started { case some(s) => s.stamp, case none => 0 }
   derive jobId = role.kind == "review" ? role.arg : viewingJob != "" ? viewingJob : startedId
   // Re-ask for the prior review every 30 s (a cheap loopback list).
@@ -579,9 +579,8 @@ component Revu
   action runReview
     selectedFinding = 0
     viewingJob = ""
-    // The previous answer goes first, so nothing of the old job shows while
-    // the new one is being asked for.
-    started = none
+    // No `started = none` here: an action that assigns a mutation it sends drops
+    // the reply (LLP 1016 D5). `startedId` hides the old answer while this one is out.
     send started = startReview(detail.id, detail.skill)
     nav = push(nav, path("review", prOwner, prName, prNumber))
   // An earlier review: show it — in its window when done, else its progress.
@@ -1010,7 +1009,7 @@ component Revu
                 text "Starting the review…" font-size=16 font-weight=600
               match started
                 case some(s)
-                  if s.error != ""
+                  if s.error != "" and not pending(started)
                     text s.error class=Error testId="start-error"
                 case none
                   text "Asking the sidecar." class=Secondary
