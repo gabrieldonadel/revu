@@ -19,7 +19,7 @@ function searchPath(): string {
   return [...new Set([...(process.env.PATH ?? '').split(delimiter), ...extra])].filter(Boolean).join(delimiter);
 }
 
-function find(binary: string): string | null {
+export function find(binary: string): string | null {
   for (const dir of searchPath().split(delimiter)) {
     const candidate = `${dir}/${binary}`;
     if (existsSync(candidate)) return candidate;
@@ -90,12 +90,13 @@ function describeTool(name: string, input: Record<string, unknown>): string {
  *  writing the skill's JSON under /tmp. Progress from stream-json. */
 export const claudeRunner: Runner = {
   name: 'claude',
-  async run({ worktree, prompt, token, model, signal, onChunk }) {
+  async run({ worktree, prompt, token, model, sessionId, signal, onChunk }) {
     const bin = find('claude');
     if (!bin) throw new Error('Claude Code is not installed (no `claude` on PATH)');
     const args = [
       '-p', '--verbose', '--output-format', 'stream-json', '--include-partial-messages',
       ...(model ? ['--model', model] : []),
+      ...(sessionId ? ['--session-id', sessionId] : []),
       '--permission-mode', 'dontAsk',
       // No Read/Grep/Glob: there is nothing local to read; gh is the only
       // source. Absolute paths in permission rules start with `//`.

@@ -764,6 +764,17 @@ async function postComments(jobId: string, verdict: string): Promise<Result<'pos
   }
 }
 
+async function continueIn(jobId: string, target: string): Promise<Result<'continueIn'>> {
+  try {
+    const res = await sidecar(`/reviews/${encodeURIComponent(jobId)}/continue`, { method: 'POST', body: JSON.stringify({ target }) });
+    const body = (await res.json()) as Json;
+    if (!res.ok || body.ok === false) return { stamp: ++stamp, ok: false, error: String(body.error ?? `sidecar answered ${res.status}`) };
+    return { stamp: ++stamp, ok: true, error: '' };
+  } catch (e) {
+    return { stamp: ++stamp, ok: false, error: `The sidecar could not be reached: ${message(e)}` };
+  }
+}
+
 /** The summary's overall part, as markdown: up to its findings heading (the
  *  comments carry those); a lone "Overall" heading is dropped. */
 function overall(summary: string): string {
@@ -772,7 +783,7 @@ function overall(summary: string): string {
   return head.replace(/^#{1,6}\s*overall\s*$/im, '').trim();
 }
 
-const emptyJob: Job = { ready: false, id: '', status: '', skill: DEFAULT_SKILL, agent: DEFAULT_AGENT, step: 0, progress: 0, elapsed: '0:00', startedAt: '', finishedAt: '', lastOutputAt: '', repo: '', number: 0, title: '', log: [], calls: 0, summary: '', verdict: '', hasResult: false, comments: [], chosenCount: 0, posted: false, postedUrl: '', postedCount: 0, error: '' };
+const emptyJob: Job = { ready: false, id: '', status: '', skill: DEFAULT_SKILL, agent: DEFAULT_AGENT, step: 0, progress: 0, elapsed: '0:00', startedAt: '', finishedAt: '', lastOutputAt: '', repo: '', number: 0, title: '', log: [], calls: 0, summary: '', verdict: '', hasResult: false, comments: [], chosenCount: 0, posted: false, postedUrl: '', postedCount: 0, resumable: false, error: '' };
 
 async function reviewJob(jobId: string, tick: number, epoch: number, _toggled: number, _posted: number, _edited: number): Promise<Job> {
   if (!jobId) return emptyJob;
@@ -834,6 +845,8 @@ async function reviewJob(jobId: string, tick: number, epoch: number, _toggled: n
       posted: posted !== null,
       postedUrl: String(posted?.url ?? ''),
       postedCount: Number(posted?.count ?? 0),
+      // A Claude Code review keeps its session (sidecar continue.ts); a Codex one goes to T3 Code only.
+      resumable: Boolean(body.sessionId) && status === 'done',
       error: String(body.error ?? ''),
     };
   } catch (e) {
@@ -1134,6 +1147,7 @@ const sources: Sources = {
   setModel: ([model], _store, storage) => setModel(storage, String(model ?? '')),
   toggleComment: ([jobId, index]) => toggleComment(String(jobId ?? ''), Number(index)),
   postComments: ([jobId, verdict]) => postComments(String(jobId ?? ''), String(verdict ?? '')),
+  continueIn: ([jobId, target]) => continueIn(String(jobId ?? ''), String(target ?? '')),
   skillSettings: ([selected, rulesStamp, savedStamp], _store, storage) => skillSettings(storage, String(selected ?? ''), Number(rulesStamp), Number(savedStamp)),
   matchSkill: ([repo, rulesStamp], _store, storage) => matchSkill(storage, String(repo ?? ''), Number(rulesStamp)),
   deviceStart: ([now]) => deviceStart(Number(now)),

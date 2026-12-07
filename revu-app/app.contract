@@ -183,6 +183,7 @@ shape Job
   posted: bool
   postedUrl: string
   postedCount: number
+  resumable: bool
   error: string
 
 shape Elapsed
@@ -304,6 +305,11 @@ shape HunkLine
 shape Opened
   stamp: number
   ok: bool
+
+shape Continued
+  stamp: number
+  ok: bool
+  error: string
 
 // --- Expo design-system tokens (colors_and_type.css, light) ---------------
 // fg-default #11181c · fg-secondary #596068 · fg-tertiary #687076 ·
@@ -481,6 +487,7 @@ component Revu
   mutation toggled as shape Toggled
   mutation commentEdit as shape Toggled
   mutation postResult as shape Posted
+  mutation continued as shape Continued
   mutation reviewOpened as shape Opened
   mutation doneNotice as shape Opened
 
@@ -621,6 +628,9 @@ component Revu
     send commentEdit = editComment(jobId, i, "")
   action postComments
     send postResult = postComments(jobId, verdict)
+  // "Continue in…": the review's Claude Code session resumed, or T3 Code seeded with the findings.
+  action continueIn(target: string)
+    send continued = continueIn(jobId, target)
   action setVerdict(v: string)
     verdict = v
   action openReviewWindow
@@ -1175,6 +1185,23 @@ component Revu
                   if (job.comments).length == 0
                     text "Nothing to show." class=Tertiary padding=20
                 row padding=12 padding-left=24 padding-right=24 gap=10 align-items="center" background-color="light-dark(#f9fafb, #111418)" border-top-style="solid" border-top-width=1 border-color="light-dark(#e1e4e8, #1f242c)" flex-shrink=0
+                  button popovertarget="continue-menu" class=Outline height=32 font-size=13 testId="continue-in"
+                    text "Continue in…"
+                  column id="continue-menu" popover="auto" role="menu"
+                    button press=continueIn("terminal") popovertarget="continue-menu" popovertargetaction="hide" disabled=(not job.resumable) testId="continue-terminal"
+                      text "Claude Code in Terminal"
+                    button press=continueIn("vscode") popovertarget="continue-menu" popovertargetaction="hide" disabled=(not job.resumable) testId="continue-vscode"
+                      text "Claude Code in VS Code"
+                    button press=continueIn("desktop") popovertarget="continue-menu" popovertargetaction="hide" disabled=(not job.resumable) testId="continue-desktop"
+                      text "Claude Desktop"
+                    button press=continueIn("t3") popovertarget="continue-menu" popovertargetaction="hide" testId="continue-t3"
+                      text "T3 Code"
+                  match continued
+                    case some(c)
+                      if c.error != ""
+                        text c.error class=Error line-clamp=2 testId="continue-error"
+                    case none
+                      box
                   select value=(verdict == "" ? job.verdict : verdict) change=setVerdict disabled=job.posted testId="verdict" aria-label="Verdict" height=32 font-size=13
                     option "Request changes" value="REQUEST_CHANGES"
                     option "Comment" value="COMMENT"

@@ -4,12 +4,14 @@
 
 import type { ServerWebSocket } from 'bun';
 import { createHash, randomBytes } from 'node:crypto';
+import { tmpdir } from 'node:os';
 
 import { loadConfig } from './config.ts';
 import { closeMissing, getMeta, listPending, markSeen, openDb, setMeta, upsertPr, type PullRequestRow } from './db.ts';
 import { GitHubClient, pollDeviceFlow, startDeviceFlow, type ReviewRequest } from './github.ts';
 import { cancelJob, detail, fileAt, getJob, hunksFor, listSkills, listSummaries, loadPersistedJobs, postReview, readSkill, startReview, writeSkill, type ReviewRequest as ReviewJobRequest } from './review.ts';
-import { availableAgents, runners, type AgentName } from './runners.ts';
+import { availableAgents, find, runners, type AgentName } from './runners.ts';
+import { CONTINUE_TARGETS, continuePlan, openPlan, type ContinueTarget } from './continue.ts';
 
 const config = loadConfig();
 const db = openDb();
@@ -337,6 +339,22 @@ const server = Bun.serve<undefined>({
       if (!filePath) return json({ error: 'path is required' }, 400);
       const got = await fileAt(job, token, filePath, side).catch(() => null);
       return got ? json(got) : json({ error: 'the file could not be fetched' }, 502);
+    }
+
+    // "Continue in…": the review's Claude Code session resumed, or a T3 Code draft (continue.ts).
+    const resume = path.match(/^\/reviews\/([^/]+)\/continue$/);
+    if (request.method === 'POST' && resume) {
+      const job = getJob(decodeURIComponent(resume[1]!));
+      if (!job) return json({ error: 'not found' }, 404);
+      const body = (await request.json().catch(() => ({}))) as { target?: string };
+      const target = body.target as ContinueTarget;
+      if (!CONTINUE_TARGETS.includes(target)) return json({ error: `target is one of ${CONTINUE_TARGETS.join(', ')}` }, 400);
+      try {
+        const plan = continuePlan(job, target, { claude: find('claude'), claudeConfigDir: process.env.REVU_DEV_CLAUDE_CONFIG_DIR, scriptDir: tmpdir() });
+        return json({ ok: true, opened: await openPlan(plan) });
+      } catch (error) {
+        return json({ ok: false, error: error instanceof Error ? error.message : String(error) }, 409);
+      }
     }
 
     const post = path.match(/^\/reviews\/([^/]+)\/post$/);
