@@ -328,12 +328,12 @@ keyframes shimmer
   to translate="400px 0px"
 
 style Surface
-  width="100%" height="100%" box-sizing="border-box" background-color="light-dark(#ffffff, #0b0f14)" color="light-dark(#11181c, #e6edf3)" font-family="system-ui" font-size=13
+  width="100%" height="100%" box-sizing="border-box" background-color="-exact-background" color="-exact-label" font-family="system-ui" font-size=13
 
 // The popover's surface: no paint of its own — the NSPopover's vibrancy shows
 // through (Gabriel, 2026-10-02: "just make this transparent").
 style PopoverSurface
-  width="100%" height="100%" box-sizing="border-box" background-color="transparent" color="light-dark(#11181c, #e6edf3)" font-family="system-ui" font-size=13
+  width="100%" height="100%" box-sizing="border-box" background-color="transparent" color="-exact-label" font-family="system-ui" font-size=13
 
 style Header
   padding-top=14 padding-right=16 padding-bottom=10 padding-left=16 justify-content="space-between" align-items="center"
@@ -345,28 +345,28 @@ style IconBtn
   display="flex" flex-direction="row" width=28 height=28 border-radius=6 align-items="center" justify-content="center" background-color="transparent" border-width=0 padding=0
 
 style Chip
-  display="flex" flex-direction="row" height=26 padding-left=10 padding-right=10 border-radius=6 font-size=12 font-weight=500 color="light-dark(#596068, #9aa4ae)" align-items="center" gap=6 background-color="transparent" border-width=0
+  display="flex" flex-direction="row" height=26 padding-left=10 padding-right=10 border-radius=6 font-size=12 font-weight=500 color="-exact-secondary-label" align-items="center" gap=6 background-color="transparent" border-width=0
 
 style ChipOn
-  display="flex" flex-direction="row" height=26 padding-left=10 padding-right=10 border-radius=6 font-size=12 font-weight=500 color="light-dark(#11181c, #e6edf3)" align-items="center" gap=6 background-color="light-dark(#eaecf0, #252932)" border-width=0
+  display="flex" flex-direction="row" height=26 padding-left=10 padding-right=10 border-radius=6 font-size=12 font-weight=500 color="-exact-label" align-items="center" gap=6 background-color="-exact-fill" border-width=0
 
 style Divider
-  height=1 background-color="light-dark(#eaecf0, #252932)" width="100%"
+  height=1 background-color="-exact-separator" width="100%"
 
 style SectionLabel
-  font-size=11 letter-spacing=0.9 text-transform="uppercase" color="light-dark(#687076, #6e7781)" font-weight=600
+  font-size=11 letter-spacing=0.9 text-transform="uppercase" color="-exact-secondary-label" font-weight=600
 
 style Mono
   font-family="ui-monospace" font-size=12
 
 style MonoLabel
-  font-family="ui-monospace" font-size=12 color="light-dark(#687076, #6e7781)"
+  font-family="ui-monospace" font-size=12 color="-exact-secondary-label"
 
 style Secondary
-  font-size=12 color="light-dark(#596068, #9aa4ae)"
+  font-size=12 color="-exact-secondary-label"
 
 style Tertiary
-  font-size=12 color="light-dark(#687076, #6e7781)"
+  font-size=12 color="-exact-secondary-label"
 
 style Primary
   display="flex" flex-direction="row" height=36 border-radius=6 background-color="light-dark(#11181c, #ffffff)" color="light-dark(#ffffff, #0b0f14)" font-size=14 font-weight=500 align-items="center" justify-content="center" gap=8 border-width=0 padding-left=14 padding-right=14
@@ -375,19 +375,19 @@ style PrimarySm
   display="flex" flex-direction="row" height=32 border-radius=6 background-color="light-dark(#11181c, #ffffff)" color="light-dark(#ffffff, #0b0f14)" font-size=13 font-weight=500 align-items="center" justify-content="center" gap=6 border-width=0 padding-left=14 padding-right=14
 
 style Outline
-  display="flex" flex-direction="row" height=32 padding-left=12 padding-right=12 border-radius=6 border-style="solid" border-width=1 border-color="light-dark(#e1e4e8, #1f242c)" background-color="light-dark(#ffffff, #0b0f14)" font-size=13 font-weight=500 color="light-dark(#11181c, #e6edf3)" align-items="center" justify-content="center" gap=6
+  display="flex" flex-direction="row" height=32 padding-left=12 padding-right=12 border-radius=6 border-style="solid" border-width=1 border-color="-exact-separator" background-color="transparent" font-size=13 font-weight=500 color="-exact-label" align-items="center" justify-content="center" gap=6
 
 style OutlineSm
-  display="flex" flex-direction="row" height=26 padding-left=8 padding-right=8 border-radius=6 border-style="solid" border-width=1 border-color="light-dark(#e1e4e8, #1f242c)" background-color="light-dark(#ffffff, #0b0f14)" font-size=12 font-weight=500 color="light-dark(#11181c, #e6edf3)" align-items="center" justify-content="center" gap=5 flex-shrink=0
+  display="flex" flex-direction="row" height=26 padding-left=8 padding-right=8 border-radius=6 border-style="solid" border-width=1 border-color="-exact-separator" background-color="transparent" font-size=12 font-weight=500 color="-exact-label" align-items="center" justify-content="center" gap=5 flex-shrink=0
 
 style Ghost
-  display="flex" flex-direction="row" height=32 padding-left=12 padding-right=12 border-radius=6 font-size=13 font-weight=500 color="light-dark(#596068, #9aa4ae)" align-items="center" justify-content="center" background-color="transparent" border-width=0
+  display="flex" flex-direction="row" height=32 padding-left=12 padding-right=12 border-radius=6 font-size=13 font-weight=500 color="-exact-secondary-label" align-items="center" justify-content="center" background-color="transparent" border-width=0
 
 style Field
-  height=30 border-style="solid" border-width=1 border-color="light-dark(#e1e4e8, #1f242c)" border-radius=6 padding-left=10 padding-right=10 font-family="ui-monospace" font-size=12 color="light-dark(#11181c, #e6edf3)" background-color="light-dark(#ffffff, #0b0f14)" width="100%" box-sizing="border-box"
+  height=30 border-style="solid" border-width=1 border-color="-exact-separator" border-radius=6 padding-left=10 padding-right=10 font-family="ui-monospace" font-size=12 color="-exact-label" background-color="Field" width="100%" box-sizing="border-box"
 
 style Card
-  border-style="solid" border-width=1 border-color="light-dark(#e1e4e8, #1f242c)" background-color="light-dark(#f9fafb, #111418)" border-radius=8 padding=12 gap=6
+  border-style="solid" border-width=1 border-color="-exact-separator" background-color="-exact-quaternary-fill" border-radius=8 padding=12 gap=6
 
 style Row
   display="flex" flex-direction="row" gap=12 padding-top=10 padding-right=16 padding-bottom=10 padding-left=16 align-items="flex-start" width="100%" box-sizing="border-box" background-color="transparent" border-width=0 text-align="left"
@@ -402,10 +402,10 @@ style Tag
   font-size=10 font-weight=600 letter-spacing=0.6 padding-top=1 padding-bottom=1 padding-left=6 padding-right=6 border-radius=4
 
 style Tab
-  display="flex" flex-direction="row" height=28 padding-left=12 padding-right=12 border-radius=6 align-items="center" justify-content="center" font-size=12 font-weight=500 color="light-dark(#596068, #9aa4ae)" background-color="transparent" border-width=0
+  display="flex" flex-direction="row" height=28 padding-left=12 padding-right=12 border-radius=6 align-items="center" justify-content="center" font-size=12 font-weight=500 color="-exact-secondary-label" background-color="transparent" border-width=0
 
 style TabOn
-  display="flex" flex-direction="row" height=28 padding-left=12 padding-right=12 border-radius=6 align-items="center" justify-content="center" font-size=12 font-weight=500 color="light-dark(#11181c, #e6edf3)" background-color="light-dark(#eaecf0, #252932)" border-width=0
+  display="flex" flex-direction="row" height=28 padding-left=12 padding-right=12 border-radius=6 align-items="center" justify-content="center" font-size=12 font-weight=500 color="-exact-label" background-color="-exact-fill" border-width=0
 
 component Revu
   state tick = 0
@@ -447,14 +447,16 @@ component Revu
   // its stamp so a "Mark read" from a banner shows at once.
   resource actions = notificationActions(nowMs) as shape Actions
   // pollMs moves once a minute (and on Refresh), not every clock tick.
-  resource inbox = reviewRequests(session.login, pollMs, time.epochAtZero, actions.stamp + pushedAt.stamp * 1000003) as shape Inbox
+  // Identified by the login alone, so a launch shows the last inbox at once while
+  // GitHub is asked again; the clock and the poll stamps only ask again (`with`).
+  resource inbox = reviewRequests(session.login) with pollMs, time.epochAtZero, actions.stamp + pushedAt.stamp * 1000003 as shape Inbox
   resource detail = prDetail(top(nav).params.owner, top(nav).params.name, top(nav).params.number, rulesStamp) as shape PrDetail
-  resource job = reviewJob(jobId, tick, time.epochAtZero, toggledStamp, postedStamp, editedStamp) as shape Job
+  resource job = reviewJob(jobId) with tick, time.epochAtZero, toggledStamp, postedStamp, editedStamp as shape Job
   // An earlier review of the pull request on screen, if the sidecar has one.
   // The whole file behind the expanded finding (design 1e, GitHub's ⤢).
   resource fileView = fileLines(jobId, expandedFinding, expandedPath, expandedSide, expandedLine, `${jobId}:${expandedFinding}`) as shape FileView
   // Finished reviews, for the popover's Reviewed tab (re-asked each minute and after a start).
-  resource recent = recentReviews(tick / 12, startedStamp, time.epochAtZero) as shape Recent
+  resource recent = recentReviews(tick / 12, startedStamp) with time.epochAtZero as shape Recent
   resource prior = priorReview(`${prOwner}/${prName}`, detail.number, startedStamp, tick / 6) as shape Prior
   // The elapsed time ticks every second while a review runs (design 1d).
   resource elapsedNow = elapsedSince(job.startedAt, job.finishedAt, job.lastOutputAt, secMs) as shape Elapsed
@@ -498,7 +500,7 @@ component Revu
   // chose to view (an earlier review); else the one this session started.
   // The started job counts only for the pull request it was started for;
   // a different PR's screen never borrows it (a flash of the old review).
-  derive startedId = match started { case some(s) => s.prId == detail.id ? s.id : "", case none => "" }
+  derive startedId = pending(started) ? "" : match started { case some(s) => s.prId == detail.id ? s.id : "", case none => "" }
   derive startedStamp = match started { case some(s) => s.stamp, case none => 0 }
   derive jobId = role.kind == "review" ? role.arg : viewingJob != "" ? viewingJob : startedId
   // Re-ask for the prior review every 30 s (a cheap loopback list).
@@ -577,9 +579,8 @@ component Revu
   action runReview
     selectedFinding = 0
     viewingJob = ""
-    // The previous answer goes first, so nothing of the old job shows while
-    // the new one is being asked for.
-    started = none
+    // No `started = none` here: an action that assigns a mutation it sends drops
+    // the reply (LLP 1016 D5). `startedId` hides the old answer while this one is out.
     send started = startReview(detail.id, detail.skill)
     nav = push(nav, path("review", prOwner, prName, prNumber))
   // An earlier review: show it — in its window when done, else its progress.
@@ -730,20 +731,20 @@ component Revu
             Icon(name="git-pull-request", size=25, color="light-dark(#ffffff, #0b0f14)")
           column gap=8
             text "Connect your GitHub account" font-size=20 font-weight=600 letter-spacing=-0.25 testId="title"
-            text "revu watches for review requests addressed to you and your teams, and runs AI reviews using the skill file mapped to each repository." font-size=14 line-height=1.5 color="light-dark(#596068, #9aa4ae)"
+            text "revu watches for review requests addressed to you and your teams, and runs AI reviews using the skill file mapped to each repository." font-size=14 line-height=1.5 color="-exact-secondary-label"
           column gap=12
             row gap=10 align-items="center"
               column width=20 height=20 border-radius=9999 background-color="light-dark(#11181c, #ffffff)" align-items="center" justify-content="center"
                 text "1" font-size=11 font-weight=600 color="light-dark(#ffffff, #0b0f14)"
               text "Sign in with GitHub" font-size=13 font-weight=500
             row gap=10 align-items="center"
-              column width=20 height=20 border-radius=9999 border-style="solid" border-width=1 border-color="light-dark(#d7dbdf, #30363d)" align-items="center" justify-content="center"
-                text "2" font-size=11 font-weight=600 color="light-dark(#596068, #9aa4ae)"
-              text "Choose teams to watch" font-size=13 color="light-dark(#596068, #9aa4ae)"
+              column width=20 height=20 border-radius=9999 border-style="solid" border-width=1 border-color="-exact-tertiary-label" align-items="center" justify-content="center"
+                text "2" font-size=11 font-weight=600 color="-exact-secondary-label"
+              text "Choose teams to watch" font-size=13 color="-exact-secondary-label"
             row gap=10 align-items="center"
-              column width=20 height=20 border-radius=9999 border-style="solid" border-width=1 border-color="light-dark(#d7dbdf, #30363d)" align-items="center" justify-content="center"
-                text "3" font-size=11 font-weight=600 color="light-dark(#596068, #9aa4ae)"
-              text "Add a default review skill" font-size=13 color="light-dark(#596068, #9aa4ae)"
+              column width=20 height=20 border-radius=9999 border-style="solid" border-width=1 border-color="-exact-tertiary-label" align-items="center" justify-content="center"
+                text "3" font-size=11 font-weight=600 color="-exact-secondary-label"
+              text "Add a default review skill" font-size=13 color="-exact-secondary-label"
           column gap=12
             match device
               case some(d)
@@ -782,7 +783,7 @@ component Revu
                   text "Opens GitHub in your browser to approve revu. A one-time code is offered as a fallback." class=Tertiary
                 if session.error != ""
                   text session.error class=Error testId="error"
-          text "Requests the notifications, repo and read:user scopes. The token is stored in the macOS Keychain." font-size=12 line-height=1.5 color="light-dark(#687076, #6e7781)"
+          text "Requests the notifications, repo and read:user scopes. The token is stored in the macOS Keychain." font-size=12 line-height=1.5 color="-exact-secondary-label"
 
       // ---- 1b Popover — pending requests --------------------------------
       if signedIn and screen == "inbox"
@@ -791,25 +792,25 @@ component Revu
             text "Review requests" class=HeaderTitle testId="title"
             row gap=4
               button press=refreshNow class=IconBtn testId="refresh" aria-label="Refresh"
-                Icon(name="refresh", size=15, color=(pending(inbox) ? "light-dark(#c9d1d9, #484f58)" : "light-dark(#596068, #9aa4ae)"))
+                Icon(name="refresh", size=15, color=(pending(inbox) ? "-exact-tertiary-label" : "-exact-secondary-label"))
               button press=openSettings class=IconBtn testId="open-settings" aria-label="Settings"
-                Icon(name="settings", size=15, color="light-dark(#596068, #9aa4ae)")
+                Icon(name="settings", size=15, color="-exact-secondary-label")
           row padding-left=16 padding-right=16 padding-bottom=10 gap=4
             button press=setFilter("all") class=(filter == "all" ? ChipOn : Chip) testId="filter-all"
               text "All"
-              text `${inbox.total}` color="light-dark(#687076, #6e7781)"
+              text `${inbox.total}` color="-exact-secondary-label"
             button press=setFilter("mine") class=(filter == "mine" ? ChipOn : Chip) testId="filter-mine"
               text "You"
-              text `${inbox.mineCount}` color="light-dark(#687076, #6e7781)"
+              text `${inbox.mineCount}` color="-exact-secondary-label"
             button press=setFilter("teams") class=(filter == "teams" ? ChipOn : Chip) testId="filter-teams"
               text "Teams"
-              text `${inbox.teamCount}` color="light-dark(#687076, #6e7781)"
+              text `${inbox.teamCount}` color="-exact-secondary-label"
             button press=setFilter("reviewed") class=(filter == "reviewed" ? ChipOn : Chip) testId="filter-reviewed"
               text "Reviewed"
-              text `${(recent.items).length}` color="light-dark(#687076, #6e7781)"
+              text `${(recent.items).length}` color="-exact-secondary-label"
           box class=Divider
           if notifications.available and notifications.permission != "granted"
-            row padding-left=16 padding-right=16 padding-top=8 padding-bottom=8 gap=8 align-items="center" background-color="light-dark(#f9fafb, #111418)"
+            row padding-left=16 padding-right=16 padding-top=8 padding-bottom=8 gap=8 align-items="center" background-color="-exact-quaternary-fill"
               text "Get a banner when a review is requested." class=Secondary flex=1
               button press=askPermission class=OutlineSm testId="ask-permission"
                 text "Allow notifications"
@@ -822,7 +823,7 @@ component Revu
                 text "Recently reviewed" class=SectionLabel padding-top=10 padding-left=16 padding-right=16 padding-bottom=4
                 for rv in recent.items key=rv.id
                   button press=showRecent(rv.id) class=Row testId=`recent-${rv.id}`
-                    column width=14 height=14 border-radius=9999 margin-top=3 flex-shrink=0 background-color=(rv.verdict == "APPROVE" ? "light-dark(rgb(9, 141, 72), #4ade80)" : rv.verdict == "REQUEST_CHANGES" ? "light-dark(rgb(207, 34, 46), #ff7a7a)" : "light-dark(#687076, #6e7781)") align-items="center" justify-content="center"
+                    column width=14 height=14 border-radius=9999 margin-top=3 flex-shrink=0 background-color=(rv.verdict == "APPROVE" ? "light-dark(rgb(9, 141, 72), #4ade80)" : rv.verdict == "REQUEST_CHANGES" ? "light-dark(rgb(207, 34, 46), #ff7a7a)" : "-exact-secondary-label") align-items="center" justify-content="center"
                       text "✓" color="#fff" font-size=9 font-weight=700 line-height="9px"
                     column flex=1 min-width=0 gap=3
                       text `${rv.repo} #${rv.number}` class=MonoLabel
@@ -847,13 +848,13 @@ component Revu
               if not inbox.ready
                 column testId="loading"
                   row class=Row
-                    box class=Dot background-color="light-dark(#eaecf0, #252932)"
+                    box class=Dot background-color="-exact-fill"
                     column flex=1 gap=6
                       Skeleton(w="40%", h=11)
                       Skeleton(w="92%", h=13)
                       Skeleton(w="30%", h=11)
                   row class=Row
-                    box class=Dot background-color="light-dark(#eaecf0, #252932)"
+                    box class=Dot background-color="-exact-fill"
                     column flex=1 gap=6
                       Skeleton(w="36%", h=11)
                       Skeleton(w="78%", h=13)
@@ -861,7 +862,7 @@ component Revu
           box class=Divider
           row padding-top=10 padding-right=16 padding-bottom=10 padding-left=16 justify-content="space-between" align-items="center"
             text (inbox.ready ? `Synced ${inbox.polledAt} · ${session.login}` : "Syncing…") class=Tertiary testId="synced"
-            button press=openLink("https://github.com/pulls/review-requested") class=Ghost height=24 padding-left=0 padding-right=0 color="light-dark(#687076, #6e7781)" font-size=12 testId="open-github"
+            button press=openLink("https://github.com/pulls/review-requested") class=Ghost height=24 padding-left=0 padding-right=0 color="-exact-secondary-label" font-size=12 testId="open-github"
               text "Open on GitHub ↗"
 
       // ---- 1c Popover — PR quick look -----------------------------------
@@ -869,9 +870,9 @@ component Revu
         column flex=1 min-height=0 testId="pr-screen"
           row padding-top=12 padding-right=12 padding-bottom=8 padding-left=12 gap=6 align-items="center"
             button press=goBack class=IconBtn testId="back" aria-label="Back"
-              Icon(name="chevron-left", size=16, color="light-dark(#596068, #9aa4ae)")
+              Icon(name="chevron-left", size=16, color="-exact-secondary-label")
             text `${prOwner}/${prName} #${prNumber}` class=MonoLabel flex=1
-            button press=openLink(detail.url) class=IconBtn color="light-dark(#596068, #9aa4ae)" font-size=13 testId="open-on-github"
+            button press=openLink(detail.url) class=IconBtn color="-exact-secondary-label" font-size=13 testId="open-on-github"
               text "↗"
           if not detail.ready and detail.error == ""
             column flex=1 testId="pr-loading"
@@ -879,7 +880,7 @@ component Revu
                 Skeleton(w="88%", h=18)
                 Skeleton(w="60%", h=18)
                 row gap=8 align-items="center" padding-top=2
-                  box width=18 height=18 border-radius=9999 background-color="light-dark(#eaecf0, #252932)"
+                  box width=18 height=18 border-radius=9999 background-color="-exact-fill"
                   Skeleton(w="70%", h=12)
               box class=Divider
               column padding=16 padding-top=12 padding-bottom=12 gap=10
@@ -927,14 +928,14 @@ component Revu
                     if detail.authorAvatar != ""
                       image detail.authorAvatar width=18 height=18 border-radius=9999 object-fit="cover" flex-shrink=0 aria-label="" testId="author-avatar"
                     else
-                      box width=18 height=18 border-radius=9999 background-color="light-dark(#d7dbdf, #30363d)" flex-shrink=0
+                      box width=18 height=18 border-radius=9999 background-color="-exact-tertiary-label" flex-shrink=0
                     text `${detail.author} wants to merge ${detail.headRef} into ${detail.baseRef}` class=Secondary line-clamp=1
                 box class=Divider
                 column padding=16 padding-top=12 padding-bottom=12 gap=8
                   row gap=16 align-items="center"
                     text "Checks" class=Tertiary width=56
                     row gap=6 align-items="center"
-                      box width=8 height=8 border-radius=9999 background-color=(detail.ci == "pass" ? "light-dark(rgb(9, 141, 72), #4ade80)" : detail.ci == "fail" ? "light-dark(rgb(207, 34, 46), #ff7a7a)" : detail.ci == "run" ? "rgb(255, 138, 76)" : "light-dark(#c9d1d9, #484f58)")
+                      box width=8 height=8 border-radius=9999 background-color=(detail.ci == "pass" ? "light-dark(rgb(9, 141, 72), #4ade80)" : detail.ci == "fail" ? "light-dark(rgb(207, 34, 46), #ff7a7a)" : detail.ci == "run" ? "rgb(255, 138, 76)" : "-exact-tertiary-label")
                       text detail.ciLabel font-size=12 testId="pr-checks"
                   row gap=16 align-items="center"
                     text "Changes" class=Tertiary width=56
@@ -945,7 +946,7 @@ component Revu
                   row gap=16 align-items="center"
                     text "Skill" class=Tertiary width=56
                     row gap=6 align-items="center"
-                      Icon(name="file-text", size=13, color="light-dark(#687076, #6e7781)")
+                      Icon(name="file-text", size=13, color="-exact-secondary-label")
                       text `${detail.skill}.md` class=Mono
                       text `· matched ${detail.skillRule}` class=Tertiary testId="pr-skill"
                 box class=Divider
@@ -953,7 +954,7 @@ component Revu
                   text "Files" class=SectionLabel
                   for f in detail.changed key=f.path
                     row justify-content="space-between" gap=12 class=Mono line-height=1.6
-                      text f.path color="light-dark(#596068, #9aa4ae)" line-clamp=1 flex=1 min-width=0
+                      text f.path color="-exact-secondary-label" line-clamp=1 flex=1 min-width=0
                       row gap=4 flex-shrink=0
                         text `+${f.additions}` color="light-dark(rgb(9, 141, 72), #4ade80)"
                         text `−${f.deletions}` color="light-dark(rgb(207, 34, 46), #ff7a7a)"
@@ -965,7 +966,7 @@ component Revu
                   if detail.body == ""
                     text "(no description)" class=Secondary testId="pr-body"
                   else
-                    text detail.body markup="markdown" width="100%" font-size=13 line-height="20px" color="light-dark(#596068, #9aa4ae)" testId="pr-body"
+                    text detail.body markup="markdown" width="100%" font-size=13 line-height="20px" color="-exact-secondary-label" testId="pr-body"
           box class=Divider
           if prior.exists and prior.status == "done"
             row padding-top=8 padding-left=16 padding-right=16 gap=6 align-items="center"
@@ -981,7 +982,7 @@ component Revu
                 text "Run again"
             if prior.exists and prior.status != "done"
               button press=showPrior class=PrimarySm flex=1 disabled=(not detail.ready) testId="show-running"
-                box width=12 height=12 border-radius=9999 border-style="solid" border-width=2 border-color="light-dark(#596068, #9aa4ae)" border-top-color="light-dark(#ffffff, #0b0f14)" box-sizing="border-box" animation="spin 900ms linear infinite"
+                box width=12 height=12 border-radius=9999 border-style="solid" border-width=2 border-color="-exact-secondary-label" border-top-color="light-dark(#ffffff, #0b0f14)" box-sizing="border-box" animation="spin 900ms linear infinite"
                 text "Review running…"
             if not prior.exists
               button press=runReview class=PrimarySm flex=1 disabled=(not detail.ready or not sidecar.reachable) opacity=(detail.ready ? 1 : 0.5) testId="run-review"
@@ -995,20 +996,20 @@ component Revu
         column flex=1 min-height=0 testId="review-screen"
           row padding-top=12 padding-right=12 padding-bottom=8 padding-left=12 gap=6 align-items="center"
             button press=goBack class=IconBtn testId="back" aria-label="Back"
-              Icon(name="chevron-left", size=16, color="light-dark(#596068, #9aa4ae)")
+              Icon(name="chevron-left", size=16, color="-exact-secondary-label")
             text `${prOwner}/${prName} #${prNumber}` class=MonoLabel flex=1
             if job.ready
               row gap=6 align-items="center"
-                Icon(name="file-text", size=13, color="light-dark(#687076, #6e7781)")
+                Icon(name="file-text", size=13, color="-exact-secondary-label")
                 text `${job.skill}.md · ${elapsedNow.text}` class=Tertiary
           if not job.ready
             column padding=16 gap=6
               row gap=10 align-items="center"
-                box width=14 height=14 border-radius=9999 border-style="solid" border-width=2 border-color="light-dark(#d7dbdf, #30363d)" border-top-color="light-dark(#11181c, #e6edf3)" box-sizing="border-box" animation="spin 900ms linear infinite"
+                box width=14 height=14 border-radius=9999 border-style="solid" border-width=2 border-color="-exact-tertiary-label" border-top-color="-exact-label" box-sizing="border-box" animation="spin 900ms linear infinite"
                 text "Starting the review…" font-size=16 font-weight=600
               match started
                 case some(s)
-                  if s.error != ""
+                  if s.error != "" and not pending(started)
                     text s.error class=Error testId="start-error"
                 case none
                   text "Asking the sidecar." class=Secondary
@@ -1018,8 +1019,8 @@ component Revu
                 text `Reviewing with ${job.skill}.md` font-size=16 font-weight=600 letter-spacing=-0.15 testId="review-title"
                 text `${job.agent == "codex" ? "Codex CLI" : "Claude Code"} reads the pull request through gh; nothing is checked out. You can go back to the list.` class=Secondary
               row padding-left=16 padding-right=16 padding-bottom=16 width="100%" box-sizing="border-box"
-                row flex=1 height=4 border-radius=2 background-color="light-dark(#eaecf0, #252932)" overflow="hidden" testId="progress-track"
-                  box height=4 border-radius=2 background-color="light-dark(#11181c, #e6edf3)" width=`${job.progress}%` testId="progress-fill"
+                row flex=1 height=4 border-radius=2 background-color="-exact-fill" overflow="hidden" testId="progress-track"
+                  box height=4 border-radius=2 background-color="-exact-label" width=`${job.progress}%` testId="progress-fill"
               box class=Divider
               column padding=16 padding-top=12 padding-bottom=12 gap=10
                 Step(label="Queued with the sidecar", state=(job.step > 0 ? "done" : "active"), meta="")
@@ -1070,7 +1071,7 @@ component Revu
                     text "✓" color="#fff" font-size=9 font-weight=700 line-height="9px"
                   text "Review ready" font-size=15 font-weight=600
                 text `${(job.comments).length} ${(job.comments).length == 1 ? "finding" : "findings"} · suggested ${job.verdict == "APPROVE" ? "approve" : job.verdict == "REQUEST_CHANGES" ? "request changes" : "comment"}` class=Secondary
-                text (job.summary == "" ? "The agent returned no summary." : job.summary) markup="markdown" width="100%" font-size=13 line-height="20px" color="light-dark(#596068, #9aa4ae)" line-clamp=6 testId="summary"
+                text (job.summary == "" ? "The agent returned no summary." : job.summary) markup="markdown" width="100%" font-size=13 line-height="20px" color="-exact-secondary-label" line-clamp=6 testId="summary"
               button press=openReviewWindow class=PrimarySm testId="open-review-window"
                 text "Open the review window"
               text "Pick the comments to post there; nothing goes to GitHub until you post." class=Tertiary
@@ -1080,7 +1081,7 @@ component Revu
       // ---- 1e Review window — pick comments to post ----------------------
       if signedIn and screen == "review-window"
         column flex=1 min-height=0 testId="review-window"
-          row height=44 padding-left=80 padding-right=14 gap=14 align-items="center" border-bottom-style="solid" border-bottom-width=1 border-color="light-dark(#e1e4e8, #1f242c)" background-color="light-dark(#f9fafb, #111418)" flex-shrink=0
+          row height=44 padding-left=80 padding-right=14 gap=14 align-items="center" border-bottom-style="solid" border-bottom-width=1 border-color="-exact-separator" background-color="-exact-quaternary-fill" flex-shrink=0
             text (job.title == "" ? `${job.repo} #${job.number}` : job.title) font-size=13 font-weight=600 line-clamp=1 flex-shrink=1
             text `${job.repo} #${job.number}` class=MonoLabel flex-shrink=0
             box flex=1
@@ -1096,24 +1097,24 @@ component Revu
               text (job.status == "failed" ? job.error : "Watch the popover; this window fills in when it finishes.") class=Secondary
           if job.ready and job.status == "done"
             row flex=1 min-height=0
-              column width=320 flex-shrink=0 border-right-style="solid" border-right-width=1 border-color="light-dark(#e1e4e8, #1f242c)" min-height=0
+              column width=320 flex-shrink=0 border-right-style="solid" border-right-width=1 border-color="-exact-separator" min-height=0
                 scroll flex=1 min-height=0
                   column
-                    column padding=16 gap=8 border-bottom-style="solid" border-bottom-width=1 border-color="light-dark(#eaecf0, #171b21)"
+                    column padding=16 gap=8 border-bottom-style="solid" border-bottom-width=1 border-color="-exact-separator"
                       text "Summary" class=SectionLabel
-                      text (job.summary == "" ? "The agent returned no summary." : job.summary) markup="markdown" width="100%" font-size=13 line-height="20px" color="light-dark(#596068, #9aa4ae)" line-clamp=8 testId="summary"
+                      text (job.summary == "" ? "The agent returned no summary." : job.summary) markup="markdown" width="100%" font-size=13 line-height="20px" color="-exact-secondary-label" line-clamp=8 testId="summary"
                     row padding=16 padding-top=12 padding-bottom=6 justify-content="space-between" align-items="center"
                       text "Findings" class=SectionLabel
                       text `${job.chosenCount} of ${(job.comments).length} selected` class=Tertiary testId="chosen-count"
                     for c in job.comments key=`${c.index}`
                       row class=Row gap=10 background-color=(selectedFinding == c.index ? "light-dark(#f0f1f2, #1d2128)" : "transparent")
-                        button press=toggleComment(c.index) width=16 height=16 border-radius=4 flex-shrink=0 margin-top=1 align-items="center" justify-content="center" border-style="solid" border-width=1 border-color=(c.chosen ? "light-dark(#11181c, #e6edf3)" : "light-dark(#d7dbdf, #30363d)") background-color=(c.chosen ? "light-dark(#11181c, #e6edf3)" : "light-dark(#ffffff, #0b0f14)") padding=0 disabled=job.posted testId=`choose-${c.index}` aria-label=`Include comment ${c.index + 1}`
+                        button press=toggleComment(c.index) width=16 height=16 border-radius=4 flex-shrink=0 margin-top=1 align-items="center" justify-content="center" border-style="solid" border-width=1 border-color=(c.chosen ? "-exact-label" : "-exact-tertiary-label") background-color=(c.chosen ? "-exact-label" : "light-dark(#ffffff, #0b0f14)") padding=0 disabled=job.posted testId=`choose-${c.index}` aria-label=`Include comment ${c.index + 1}`
                           if c.chosen
                             text "✓" color="light-dark(#ffffff, #0b0f14)" font-size=10 font-weight=700
                         button press=selectFinding(c.index) flex=1 min-width=0 gap=4 background-color="transparent" border-width=0 padding=0 text-align="left" display="flex" flex-direction="column" align-items="stretch"
                           row gap=6 align-items="center"
-                            text c.severity class=Tag text-transform="uppercase" background-color=(c.severity == "critical" ? "light-dark(rgb(255, 220, 220), rgba(207, 34, 46, 0.18))" : c.severity == "design" ? "light-dark(rgb(255, 244, 194), rgba(255, 210, 44, 0.16))" : c.severity == "suggestion" ? "light-dark(rgb(219, 231, 255), rgba(33, 136, 255, 0.18))" : "light-dark(#f5f5f7, #161a20)") color=(c.severity == "critical" ? "light-dark(rgb(207, 34, 46), #ff7a7a)" : c.severity == "design" ? "light-dark(#8a6d00, #ffd36b)" : c.severity == "suggestion" ? "light-dark(#0072DE, #4aa8ff)" : "light-dark(#596068, #9aa4ae)")
-                            text `${c.path}:${c.line}` font-family="ui-monospace" font-size=11 color="light-dark(#687076, #6e7781)" line-clamp=1 flex=1 min-width=0
+                            text c.severity class=Tag text-transform="uppercase" background-color=(c.severity == "critical" ? "light-dark(rgb(255, 220, 220), rgba(207, 34, 46, 0.18))" : c.severity == "design" ? "light-dark(rgb(255, 244, 194), rgba(255, 210, 44, 0.16))" : c.severity == "suggestion" ? "light-dark(rgb(219, 231, 255), rgba(33, 136, 255, 0.18))" : "light-dark(#f5f5f7, #161a20)") color=(c.severity == "critical" ? "light-dark(rgb(207, 34, 46), #ff7a7a)" : c.severity == "design" ? "light-dark(#8a6d00, #ffd36b)" : c.severity == "suggestion" ? "light-dark(#0072DE, #4aa8ff)" : "-exact-secondary-label")
+                            text `${c.path}:${c.line}` font-family="ui-monospace" font-size=11 color="-exact-secondary-label" line-clamp=1 flex=1 min-width=0
                           text c.title font-size=13 font-weight=500 line-height=1.35 line-clamp=2
                     if (job.comments).length == 0
                       text (job.hasResult ? "No comments: the agent found nothing to say." : "The agent left no findings JSON; its output is in the popover.") class=Tertiary padding-left=16 padding-bottom=12
@@ -1123,16 +1124,16 @@ component Revu
                     if c.index == selectedFinding
                       column padding=20 padding-left=24 padding-right=24 gap=14
                         row gap=8 align-items="center"
-                          text c.severity class=Tag text-transform="uppercase" background-color=(c.severity == "critical" ? "light-dark(rgb(255, 220, 220), rgba(207, 34, 46, 0.18))" : c.severity == "design" ? "light-dark(rgb(255, 244, 194), rgba(255, 210, 44, 0.16))" : c.severity == "suggestion" ? "light-dark(rgb(219, 231, 255), rgba(33, 136, 255, 0.18))" : "light-dark(#f5f5f7, #161a20)") color=(c.severity == "critical" ? "light-dark(rgb(207, 34, 46), #ff7a7a)" : c.severity == "design" ? "light-dark(#8a6d00, #ffd36b)" : c.severity == "suggestion" ? "light-dark(#0072DE, #4aa8ff)" : "light-dark(#596068, #9aa4ae)")
-                          text `${c.path}:${c.line}` font-family="ui-monospace" font-size=12 color="light-dark(#596068, #9aa4ae)" line-clamp=1
+                          text c.severity class=Tag text-transform="uppercase" background-color=(c.severity == "critical" ? "light-dark(rgb(255, 220, 220), rgba(207, 34, 46, 0.18))" : c.severity == "design" ? "light-dark(rgb(255, 244, 194), rgba(255, 210, 44, 0.16))" : c.severity == "suggestion" ? "light-dark(rgb(219, 231, 255), rgba(33, 136, 255, 0.18))" : "light-dark(#f5f5f7, #161a20)") color=(c.severity == "critical" ? "light-dark(rgb(207, 34, 46), #ff7a7a)" : c.severity == "design" ? "light-dark(#8a6d00, #ffd36b)" : c.severity == "suggestion" ? "light-dark(#0072DE, #4aa8ff)" : "-exact-secondary-label")
+                          text `${c.path}:${c.line}` font-family="ui-monospace" font-size=12 color="-exact-secondary-label" line-clamp=1
                         text c.title font-size=18 font-weight=600 letter-spacing=-0.2 line-height=1.3
                         if (c.hunk).length > 0 or expandedFinding == c.index
-                          column border-style="solid" border-width=1 border-color="light-dark(#eaecf0, #1f242c)" border-radius=8 overflow="hidden" font-family="ui-monospace" font-size=12 testId="hunk"
+                          column border-style="solid" border-width=1 border-color="-exact-separator" border-radius=8 overflow="hidden" font-family="ui-monospace" font-size=12 testId="hunk"
                             // The file bar, as GitHub's: path, and ⤢ to see the whole file.
-                            row padding-top=6 padding-bottom=6 padding-left=12 padding-right=8 gap=8 align-items="center" background-color="light-dark(#f9fafb, #111418)" border-bottom-style="solid" border-bottom-width=1 border-color="light-dark(#eaecf0, #171b21)"
-                              text c.path font-size=11 color="light-dark(#596068, #9aa4ae)" line-clamp=1 flex=1 min-width=0
+                            row padding-top=6 padding-bottom=6 padding-left=12 padding-right=8 gap=8 align-items="center" background-color="-exact-quaternary-fill" border-bottom-style="solid" border-bottom-width=1 border-color="-exact-separator"
+                              text c.path font-size=11 color="-exact-secondary-label" line-clamp=1 flex=1 min-width=0
                               if expandedFinding == c.index
-                                text (fileView.ready ? `@ ${fileView.sha}` : "") font-size=11 color="light-dark(#687076, #6e7781)"
+                                text (fileView.ready ? `@ ${fileView.sha}` : "") font-size=11 color="-exact-secondary-label"
                                 button press=collapseFinding class=OutlineSm height=22 font-size=11 testId="collapse-file"
                                   text "Collapse"
                               else
@@ -1151,15 +1152,15 @@ component Revu
                                   column
                                     for fl in fileView.lines key=`${fl.no}`
                                       row background-color=(fl.kind == "add" ? "light-dark(rgb(220, 255, 228), rgba(9, 141, 72, 0.18))" : fl.kind == "del" ? "light-dark(rgb(255, 220, 220), rgba(207, 34, 46, 0.18))" : "transparent") border-left-style="solid" border-left-width=2 border-left-color=(fl.target ? "light-dark(rgb(207, 34, 46), #ff7a7a)" : "transparent")
-                                        text `${fl.no}` width=40 text-align="right" padding-right=10 color="light-dark(#c9d1d9, #484f58)" line-height=1.7 flex-shrink=0
+                                        text `${fl.no}` width=40 text-align="right" padding-right=10 color="-exact-tertiary-label" line-height=1.7 flex-shrink=0
                                         text `${fl.kind == "add" ? "+" : fl.kind == "del" ? "−" : " "} ${fl.text}` white-space="pre" line-clamp=1 line-height=1.7 padding-left=8 flex=1 min-width=0
                             else
                               for l in c.hunk key=`${l.oldNo}:${l.newNo}:${l.text}`
                                 if l.oldNo == -1 and l.newNo == -1
-                                  text l.text padding-top=6 padding-bottom=6 padding-left=12 padding-right=12 background-color="light-dark(#f9fafb, #111418)" color="light-dark(#687076, #6e7781)" font-size=11 border-bottom-style="solid" border-bottom-width=1 border-color="light-dark(#eaecf0, #171b21)"
+                                  text l.text padding-top=6 padding-bottom=6 padding-left=12 padding-right=12 background-color="-exact-quaternary-fill" color="-exact-secondary-label" font-size=11 border-bottom-style="solid" border-bottom-width=1 border-color="-exact-separator"
                                 else
                                   row background-color=(l.kind == "add" ? "light-dark(rgb(220, 255, 228), rgba(9, 141, 72, 0.18))" : l.kind == "del" ? "light-dark(rgb(255, 220, 220), rgba(207, 34, 46, 0.18))" : "transparent") border-left-style="solid" border-left-width=2 border-left-color=(l.target ? "light-dark(rgb(207, 34, 46), #ff7a7a)" : "transparent")
-                                    text (l.newNo == -1 ? `${l.oldNo}` : `${l.newNo}`) width=40 text-align="right" padding-right=10 color="light-dark(#c9d1d9, #484f58)" line-height=1.7 flex-shrink=0
+                                    text (l.newNo == -1 ? `${l.oldNo}` : `${l.newNo}`) width=40 text-align="right" padding-right=10 color="-exact-tertiary-label" line-height=1.7 flex-shrink=0
                                     text `${l.kind == "add" ? "+" : l.kind == "del" ? "−" : " "} ${l.text}` white-space="pre" line-clamp=1 line-height=1.7 padding-left=8 flex=1 min-width=0
                         column gap=6
                           row justify-content="space-between" align-items="center"
@@ -1178,13 +1179,13 @@ component Revu
                                 button press=editComment(c.index, c.body) class=Ghost height=24 font-size=12 padding-left=8 padding-right=8 disabled=job.posted testId="edit-comment"
                                   text "Edit"
                           if editingComment == c.index
-                            textarea value=commentDraft input=changeComment aria-label="Comment to post" width="100%" min-height=160 box-sizing="border-box" padding=12 border-style="solid" border-width=1 border-color="light-dark(#11181c, #e6edf3)" border-radius=6 background-color="light-dark(#ffffff, #0b0f14)" color="light-dark(#11181c, #e6edf3)" font-size=13 line-height="20px" font-family="system-ui" testId="comment-editor"
+                            textarea value=commentDraft input=changeComment aria-label="Comment to post" width="100%" min-height=160 box-sizing="border-box" padding=12 border-style="solid" border-width=1 border-color="-exact-label" border-radius=6 background-color="light-dark(#ffffff, #0b0f14)" color="-exact-label" font-size=13 line-height="20px" font-family="system-ui" testId="comment-editor"
                           else
-                            button press=editComment(c.index, c.body) disabled=job.posted display="flex" flex-direction="column" align-items="stretch" text-align="left" border-style="solid" border-width=1 border-color="light-dark(#e1e4e8, #1f242c)" border-radius=6 padding=12 background-color="transparent" width="100%" box-sizing="border-box" testId="comment-preview"
-                              text c.body markup="markdown" width="100%" font-size=13 line-height="20px" color="light-dark(#11181c, #e6edf3)"
+                            button press=editComment(c.index, c.body) disabled=job.posted display="flex" flex-direction="column" align-items="stretch" text-align="left" border-style="solid" border-width=1 border-color="-exact-separator" border-radius=6 padding=12 background-color="transparent" width="100%" box-sizing="border-box" testId="comment-preview"
+                              text c.body markup="markdown" width="100%" font-size=13 line-height="20px" color="-exact-label"
                   if (job.comments).length == 0
                     text "Nothing to show." class=Tertiary padding=20
-                row padding=12 padding-left=24 padding-right=24 gap=10 align-items="center" background-color="light-dark(#f9fafb, #111418)" border-top-style="solid" border-top-width=1 border-color="light-dark(#e1e4e8, #1f242c)" flex-shrink=0
+                row padding=12 padding-left=24 padding-right=24 gap=10 align-items="center" background-color="-exact-quaternary-fill" border-top-style="solid" border-top-width=1 border-color="-exact-separator" flex-shrink=0
                   button popovertarget="continue-menu" class=Outline height=32 font-size=13 testId="continue-in"
                     text "Continue in…"
                   column id="continue-menu" popover="auto" role="menu"
@@ -1223,10 +1224,10 @@ component Revu
       // ---- 1f Settings — skills mapped by repository ---------------------
       if signedIn and screen == "settings"
         column flex=1 min-height=0 testId="settings-screen"
-          row height=44 padding-right=12 padding-left=(wide ? 80 : 12) gap=6 align-items="center" border-bottom-style="solid" border-bottom-width=1 border-color="light-dark(#e1e4e8, #1f242c)" background-color="light-dark(#f9fafb, #111418)" flex-shrink=0
+          row height=44 padding-right=12 padding-left=(wide ? 80 : 12) gap=6 align-items="center" border-bottom-style="solid" border-bottom-width=1 border-color="-exact-separator" background-color="-exact-quaternary-fill" flex-shrink=0
             if not wide
               button press=goBack class=IconBtn testId="back" aria-label="Back"
-                Icon(name="chevron-left", size=16, color="light-dark(#596068, #9aa4ae)")
+                Icon(name="chevron-left", size=16, color="-exact-secondary-label")
             row flex=1 justify-content="center" gap=4 padding-right=(wide ? 52 : 0)
               button press=setSettingsTab("general") class=(settingsTab == "general" ? TabOn : Tab) testId="tab-general"
                 text "General"
@@ -1268,19 +1269,19 @@ component Revu
             if settingsTab == "model"
               column padding=16 gap=12 max-width=560
                 text "Local agent" class=SectionLabel
-                text "Reviews run on the agent CLI you already use and are signed in to. Nothing is checked out: the agent reads the pull request through gh." font-size=12 line-height=1.5 color="light-dark(#687076, #6e7781)"
-                button press=chooseAgent("claude") class=Card display="flex" flex-direction="row" gap=12 align-items="center" border-color=(agents.current == "claude" ? "light-dark(#11181c, #e6edf3)" : "light-dark(#e1e4e8, #1f242c)") text-align="left" testId="agent-claude"
-                  box width=16 height=16 border-radius=9999 border-style="solid" border-width=(agents.current == "claude" ? 5 : 1) border-color=(agents.current == "claude" ? "light-dark(#11181c, #e6edf3)" : "light-dark(#d7dbdf, #30363d)") background-color="light-dark(#ffffff, #0b0f14)" flex-shrink=0
+                text "Reviews run on the agent CLI you already use and are signed in to. Nothing is checked out: the agent reads the pull request through gh." font-size=12 line-height=1.5 color="-exact-secondary-label"
+                button press=chooseAgent("claude") class=Card display="flex" flex-direction="row" gap=12 align-items="center" border-color=(agents.current == "claude" ? "-exact-label" : "-exact-separator") text-align="left" testId="agent-claude"
+                  box width=16 height=16 border-radius=9999 border-style="solid" border-width=(agents.current == "claude" ? 5 : 1) border-color=(agents.current == "claude" ? "-exact-label" : "-exact-tertiary-label") background-color="light-dark(#ffffff, #0b0f14)" flex-shrink=0
                   column flex=1 gap=2
                     text "Claude Code" font-size=13 font-weight=500
                     text (agents.claudeAvailable ? `claude -p · ${agents.claudePath}` : "not installed — npm i -g @anthropic-ai/claude-code, then claude login") class=Tertiary line-clamp=1
-                button press=chooseAgent("codex") class=Card display="flex" flex-direction="row" gap=12 align-items="center" border-color=(agents.current == "codex" ? "light-dark(#11181c, #e6edf3)" : "light-dark(#e1e4e8, #1f242c)") text-align="left" testId="agent-codex"
-                  box width=16 height=16 border-radius=9999 border-style="solid" border-width=(agents.current == "codex" ? 5 : 1) border-color=(agents.current == "codex" ? "light-dark(#11181c, #e6edf3)" : "light-dark(#d7dbdf, #30363d)") background-color="light-dark(#ffffff, #0b0f14)" flex-shrink=0
+                button press=chooseAgent("codex") class=Card display="flex" flex-direction="row" gap=12 align-items="center" border-color=(agents.current == "codex" ? "-exact-label" : "-exact-separator") text-align="left" testId="agent-codex"
+                  box width=16 height=16 border-radius=9999 border-style="solid" border-width=(agents.current == "codex" ? 5 : 1) border-color=(agents.current == "codex" ? "-exact-label" : "-exact-tertiary-label") background-color="light-dark(#ffffff, #0b0f14)" flex-shrink=0
                   column flex=1 gap=2
                     text "Codex CLI" font-size=13 font-weight=500
                     text (agents.codexAvailable ? `codex exec · ${agents.codexPath}` : "not installed — npm i -g @openai/codex, then codex login") class=Tertiary line-clamp=1
                 text "Model" class=SectionLabel padding-top=8
-                text "The alias or name the CLI accepts (Claude: opus, sonnet, or a full name; Codex: as `codex -m`). Empty uses the CLI's own default." font-size=12 line-height=1.5 color="light-dark(#687076, #6e7781)"
+                text "The alias or name the CLI accepts (Claude: opus, sonnet, or a full name; Codex: as `codex -m`). Empty uses the CLI's own default." font-size=12 line-height=1.5 color="-exact-secondary-label"
                 row gap=6 align-items="center"
                   input value=(modelDraft == "" ? agents.model : modelDraft) input=setModelDraft autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="opus" class=Field flex=1 testId="model"
                   button press=saveModel class=OutlineSm height=30 disabled=(modelDraft == "" or modelDraft == agents.model) testId="save-model"
@@ -1289,23 +1290,23 @@ component Revu
                   text "The sidecar is offline; availability is unknown." class=Error
             if settingsTab == "skills"
               row flex-wrap="wrap" align-items="flex-start" min-height="100%" width="100%" box-sizing="border-box"
-                column width=(wide ? 300 : "100%") flex-shrink=0 border-right-style="solid" border-right-width=(wide ? 1 : 0) border-color="light-dark(#e1e4e8, #1f242c)" min-height=(wide ? "100%" : 0) testId="rules-pane"
+                column width=(wide ? 300 : "100%") flex-shrink=0 border-right-style="solid" border-right-width=(wide ? 1 : 0) border-color="-exact-separator" min-height=(wide ? "100%" : 0) testId="rules-pane"
                   column padding=16 padding-bottom=8 gap=8
                     row justify-content="space-between" align-items="center"
                       text "Repository rules" class=SectionLabel
-                    text "First match wins. Patterns support *." font-size=12 line-height=1.5 color="light-dark(#687076, #6e7781)"
+                    text "First match wins. Patterns support *." font-size=12 line-height=1.5 color="-exact-secondary-label"
                     for rule in skills.rules key=rule.pattern
-                      row padding-top=8 padding-bottom=8 padding-left=8 padding-right=8 border-radius=6 gap=10 align-items="center" background-color=(rule.skill == skills.selected ? "light-dark(#eaecf0, #252932)" : "transparent")
+                      row padding-top=8 padding-bottom=8 padding-left=8 padding-right=8 border-radius=6 gap=10 align-items="center" background-color=(rule.skill == skills.selected ? "-exact-fill" : "transparent")
                         column flex=1 min-width=0 gap=2
                           text rule.pattern font-family="ui-monospace" font-size=12 font-weight=500
                           text `→ ${rule.skill}.md` class=Tertiary
                         button press=removeRule(rule.pattern) class=IconBtn width=24 height=24 aria-label=`Remove rule ${rule.pattern}`
-                          Icon(name="x", size=13, color="light-dark(#687076, #6e7781)")
+                          Icon(name="x", size=13, color="-exact-secondary-label")
                     row gap=6 align-items="center"
                       input value=newPattern input=setNewPattern autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="owner/repo*" class=Field flex=1 testId="new-pattern"
                       input value=newSkill input=setNewSkill autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="skill" class=Field flex=1 testId="new-skill"
                       button press=addRule class=OutlineSm height=30 disabled=(newPattern == "" or newSkill == "") testId="add-rule"
-                        Icon(name="plus", size=13, color="light-dark(#11181c, #e6edf3)")
+                        Icon(name="plus", size=13, color="-exact-label")
                     match rules
                       case some(r)
                         if r.error != ""
@@ -1323,8 +1324,8 @@ component Revu
                         text "via"
                         text testMatch.pattern class=Mono
                 column flex=1 min-width=300 max-width="100%" overflow="hidden" testId="skill-pane"
-                  row padding-top=12 padding-bottom=12 padding-left=20 padding-right=20 gap=10 align-items="center" border-bottom-style="solid" border-bottom-width=1 border-color="light-dark(#eaecf0, #252932)"
-                    Icon(name="file-text", size=15, color="light-dark(#687076, #6e7781)")
+                  row padding-top=12 padding-bottom=12 padding-left=20 padding-right=20 gap=10 align-items="center" border-bottom-style="solid" border-bottom-width=1 border-color="-exact-fill"
+                    Icon(name="file-text", size=15, color="-exact-secondary-label")
                     row gap=6 flex-wrap="wrap"
                       for s in skills.skills key=s.name
                         button press=selectSkill(s.name) class=(s.name == skills.selected ? ChipOn : Chip) testId=`skill-${s.name}`
@@ -1334,14 +1335,14 @@ component Revu
                     text (skills.error != "" ? skills.error : skills.reachable ? `Used by ${skills.usedBy}` : "sidecar offline") class=(skills.reachable ? Tertiary : Error) flex=1 text-align="right" line-clamp=1
                   if skills.selected != ""
                     if skillEditing
-                      textarea value=skillDraft input=changeSkill font-family="ui-monospace" font-size=12 line-height=1.75 height=(wide ? 480 : 320) width="100%" box-sizing="border-box" padding=12 padding-left=14 border-width=0 background-color="light-dark(#fbfcfd, #0f1318)" color="light-dark(#11181c, #e6edf3)" testId="skill-editor"
+                      textarea value=skillDraft input=changeSkill font-family="ui-monospace" font-size=12 line-height=1.75 height=(wide ? 480 : 320) width="100%" box-sizing="border-box" padding=12 padding-left=14 border-width=0 background-color="light-dark(#fbfcfd, #0f1318)" color="-exact-label" testId="skill-editor"
                     else
                       column background-color="light-dark(#fbfcfd, #0f1318)" padding-top=12 padding-bottom=12 overflow="hidden" min-height=(wide ? 480 : 0)
                         for l in skills.lines key=l.n
                           row gap=0
-                            text `${l.n}` font-family="ui-monospace" font-size=12 line-height=1.75 color="light-dark(#c9d1d9, #484f58)" width=44 text-align="right" padding-right=12 flex-shrink=0 border-right-style="solid" border-right-width=1 border-color="light-dark(#eaecf0, #252932)"
-                            text l.text font-family="ui-monospace" font-size=12 line-height=1.75 color=(l.heading ? "light-dark(#0072DE, #4aa8ff)" : "light-dark(#11181c, #e6edf3)") font-weight=(l.heading ? 600 : 400) white-space="pre" line-clamp=1 flex=1 min-width=0 padding-left=14
-                    row gap=10 align-items="center" padding=12 padding-left=20 padding-right=20 border-top-style="solid" border-top-width=1 border-color="light-dark(#e1e4e8, #1f242c)" background-color="light-dark(#f9fafb, #111418)"
+                            text `${l.n}` font-family="ui-monospace" font-size=12 line-height=1.75 color="-exact-tertiary-label" width=44 text-align="right" padding-right=12 flex-shrink=0 border-right-style="solid" border-right-width=1 border-color="-exact-fill"
+                            text l.text font-family="ui-monospace" font-size=12 line-height=1.75 color=(l.heading ? "light-dark(#0072DE, #4aa8ff)" : "-exact-label") font-weight=(l.heading ? 600 : 400) white-space="pre" line-clamp=1 flex=1 min-width=0 padding-left=14
+                    row gap=10 align-items="center" padding=12 padding-left=20 padding-right=20 border-top-style="solid" border-top-width=1 border-color="-exact-separator" background-color="-exact-quaternary-fill"
                       text skills.path class=Tertiary flex=1 line-clamp=1
                       if skillEditing
                         button press=revertSkill class=Ghost height=30 testId="revert-skill"
@@ -1365,7 +1366,7 @@ component Skeleton
     w: string
     h: number
   view
-    box width=w height=h border-radius=4 background-color="light-dark(#eaecf0, #252932)" overflow="hidden" flex-shrink=0
+    box width=w height=h border-radius=4 background-color="-exact-fill" overflow="hidden" flex-shrink=0
       box width=160 height=h background-image="linear-gradient(90deg, rgba(255, 255, 255, 0), light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.08)), rgba(255, 255, 255, 0))" animation="shimmer 1.4s ease-in-out infinite"
 
 // One step of a running review (design 1d): done → a green dot with a
@@ -1382,12 +1383,12 @@ component Step
           column width=14 height=14 border-radius=9999 background-color="light-dark(rgb(9, 141, 72), #4ade80)" align-items="center" justify-content="center"
             text "✓" color="#fff" font-size=9 font-weight=700 line-height="9px"
         if state == "active"
-          box width=14 height=14 border-radius=9999 border-style="solid" border-width=2 border-color="light-dark(#d7dbdf, #30363d)" border-top-color="light-dark(#11181c, #e6edf3)" box-sizing="border-box" animation="spin 900ms linear infinite"
+          box width=14 height=14 border-radius=9999 border-style="solid" border-width=2 border-color="-exact-tertiary-label" border-top-color="-exact-label" box-sizing="border-box" animation="spin 900ms linear infinite"
         if state == "pending"
-          box width=12 height=12 border-radius=9999 border-style="solid" border-width=1.5 border-color="light-dark(#d7dbdf, #30363d)" box-sizing="border-box"
-      text label flex=1 color=(state == "done" ? "light-dark(#596068, #9aa4ae)" : state == "active" ? "light-dark(#11181c, #e6edf3)" : "light-dark(#687076, #6e7781)")
+          box width=12 height=12 border-radius=9999 border-style="solid" border-width=1.5 border-color="-exact-tertiary-label" box-sizing="border-box"
+      text label flex=1 color=(state == "done" ? "-exact-secondary-label" : state == "active" ? "-exact-label" : "-exact-secondary-label")
       if meta != ""
-        text meta font-family="ui-monospace" font-size=12 color="light-dark(#687076, #6e7781)"
+        text meta font-family="ui-monospace" font-size=12 color="-exact-secondary-label"
 
 // Lucide icons (stroke 2, round caps), as in the design.
 component Icon
@@ -1444,11 +1445,11 @@ component ReviewRow
     press: action
   view
     button press=press class=Row testId=`pr-${r.id}`
-      box class=Dot background-color=(r.ci == "pass" ? "light-dark(rgb(9, 141, 72), #4ade80)" : r.ci == "fail" ? "light-dark(rgb(207, 34, 46), #ff7a7a)" : r.ci == "run" ? "rgb(255, 138, 76)" : "light-dark(#c9d1d9, #484f58)")
+      box class=Dot background-color=(r.ci == "pass" ? "light-dark(rgb(9, 141, 72), #4ade80)" : r.ci == "fail" ? "light-dark(rgb(207, 34, 46), #ff7a7a)" : r.ci == "run" ? "rgb(255, 138, 76)" : "-exact-tertiary-label")
       column flex=1 min-width=0 gap=3
         text (r.team == "" ? `${r.repo} #${r.number}` : `${r.repo} #${r.number} · ${r.team}`) class=MonoLabel
         text r.title font-size=13 font-weight=(r.unread ? 600 : 500) line-height=1.35 line-clamp=2
         text (r.unread ? `${r.ciLabel} · new` : r.ciLabel) class=Secondary
       row class=OutlineSm
-        Icon(name="sparkles", size=13, color="light-dark(#11181c, #e6edf3)")
+        Icon(name="sparkles", size=13, color="-exact-label")
         text "Review"

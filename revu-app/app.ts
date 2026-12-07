@@ -297,6 +297,20 @@ interface PullFacts {
 
 const pulls = new Map<string, PullFacts>();
 
+/** `fn` over `items`, at most `limit` at once; the answers in `items`' order. */
+async function mapLimit<T, U>(items: T[], limit: number, fn: (item: T) => Promise<U>): Promise<U[]> {
+  const out = new Array<U>(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await fn(items[i]!);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return out;
+}
+
 async function checkRuns(store: Store, repo: string, sha: string): Promise<{ ci: string; ciLabel: string }> {
   try {
     const res = await gh(store, `/repos/${repo}/commits/${sha}/check-runs?per_page=100`);
@@ -380,15 +394,16 @@ async function reviewRequests(store: Store, storage: Storage, login: string, pol
     return { ...emptyInbox, login, error: message(e).startsWith('GitHub answered') ? message(e) : `GitHub could not be reached: ${message(e)}` };
   }
 
-  const reviews: Review[] = [];
-  for (const item of items.slice(0, 30)) {
+  // Each pull request's facts are two calls (the pull, then its checks); eight
+  // pull requests at a time, not one after another, in the search's order.
+  const reviews: Review[] = await mapLimit(items.slice(0, 30), 8, async (item) => {
     const repo = String(item.repository_url ?? '').replace(`${API}/repos/`, '');
     const [owner, name] = repo.split('/');
     const number = Number(item.number);
     const updatedAt = String(item.updated_at ?? '');
     const facts = await pullFacts(store, repo, number, updatedAt, now);
     const url = String(item.html_url ?? '');
-    reviews.push({
+    return {
       id: `${repo}#${number}`,
       owner: owner ?? '',
       name: name ?? '',
@@ -403,8 +418,8 @@ async function reviewRequests(store: Store, storage: Storage, login: string, pol
       team: direct.has(url) ? '' : (facts?.teams[0] ?? 'team'),
       ci: facts?.ci ?? 'none',
       ciLabel: facts?.ciLabel ?? 'Checks unknown',
-    });
-  }
+    };
+  });
 
   // Seen-state: bake/agent mode has no storage; degrade to "all unread".
   try {
