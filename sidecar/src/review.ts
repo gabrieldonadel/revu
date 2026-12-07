@@ -5,6 +5,12 @@ import { mkdirSync, existsSync, readFileSync, readdirSync, unlinkSync, writeFile
 import { resolve } from 'node:path';
 
 import { bundleDir, paths } from './config.ts';
+import { OAUTH_RESTRICTED, githubFetch } from './ghfallback.ts';
+import { find } from './runners.ts';
+
+/** GitHub with revu's token, and through the user's `gh` where an organization's
+ *  OAuth App restriction refuses that token (ghfallback.ts). */
+const github = (url: string, init: RequestInit) => githubFetch(url, init, find('gh'));
 
 export interface ReviewRequest {
   repo: string; // owner/name
@@ -172,8 +178,8 @@ export async function fetchPullContext(request: ReviewRequest, token: string): P
   const headers = { Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'revu-sidecar' };
   const base = `https://api.github.com/repos/${request.repo}/pulls/${request.number}`;
   const [diffRes, filesRes] = await Promise.all([
-    fetch(base, { headers: { ...headers, Accept: 'application/vnd.github.diff' } }),
-    fetch(`${base}/files?per_page=100`, { headers: { ...headers, Accept: 'application/vnd.github+json' } }),
+    github(base, { headers: { ...headers, Accept: 'application/vnd.github.diff' } }),
+    github(`${base}/files?per_page=100`, { headers: { ...headers, Accept: 'application/vnd.github+json' } }),
   ]);
   const limit = 160_000;
   let diff = diffRes.ok ? await diffRes.text() : `(the diff could not be fetched: ${diffRes.status})`;
@@ -236,7 +242,7 @@ export async function hunksFor(job: ReviewJob, token: string, around = 3): Promi
   if (!job.patches) {
     job.patches = {};
     for (let page = 1; page <= 10; page += 1) {
-      const res = await fetch(`https://api.github.com/repos/${job.request.repo}/pulls/${job.request.number}/files?per_page=100&page=${page}`, {
+      const res = await github(`https://api.github.com/repos/${job.request.repo}/pulls/${job.request.number}/files?per_page=100&page=${page}`, {
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'revu-sidecar' },
       });
       if (!res.ok) break;
@@ -282,7 +288,7 @@ export async function fileAt(job: ReviewJob, token: string, path: string, side: 
   const key = `${side}:${path}`;
   job.files ??= {};
   if (job.files[key]) return { lines: job.files[key]!, sha };
-  const res = await fetch(`https://api.github.com/repos/${job.request.repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${sha}`, {
+  const res = await github(`https://api.github.com/repos/${job.request.repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${sha}`, {
     headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github.raw+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'revu-sidecar' },
   });
   if (!res.ok) return null;
@@ -299,7 +305,7 @@ export async function fileAt(job: ReviewJob, token: string, path: string, side: 
 async function rightSideLines(request: ReviewRequest, token: string): Promise<Map<string, Map<number, string>>> {
   const files = new Map<string, Map<number, string>>();
   for (let page = 1; page <= 10; page += 1) {
-    const res = await fetch(`https://api.github.com/repos/${request.repo}/pulls/${request.number}/files?per_page=100&page=${page}`, {
+    const res = await github(`https://api.github.com/repos/${request.repo}/pulls/${request.number}/files?per_page=100&page=${page}`, {
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'revu-sidecar' },
     });
     if (!res.ok) throw new Error(`GitHub answered ${res.status} for the diff`);
@@ -353,13 +359,18 @@ export async function postReview(job: ReviewJob, chosen: number[], token: string
   }
   if (comments.length === 0) throw new Error(`nothing could be anchored to the diff: ${dropped.join('; ')}`);
   const verdict = job.result.verdict === 'APPROVE' ? '✅ APPROVE' : job.result.verdict === 'REQUEST_CHANGES' ? '🔴 REQUEST_CHANGES' : '💬 COMMENT';
-  const res = await fetch(`https://api.github.com/repos/${job.request.repo}/pulls/${job.request.number}/reviews`, {
+  const res = await github(`https://api.github.com/repos/${job.request.repo}/pulls/${job.request.number}/reviews`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'revu-sidecar', 'Content-Type': 'application/json' },
     body: JSON.stringify({ body: `**Suggested verdict: ${verdict}**\n\n${job.result.summary}`, comments }),
   });
   const body = (await res.json().catch(() => ({}))) as { id?: number; html_url?: string; message?: string };
-  if (!res.ok) throw new Error(`GitHub refused the review (${res.status}): ${body.message ?? ''}`);
+  if (!res.ok) {
+    const restricted = OAUTH_RESTRICTED.test(body.message ?? '');
+    throw new Error(restricted
+      ? `${job.request.repo.split('/')[0]} restricts OAuth apps and has not approved revu, and \`gh\` could not post it either: approve revu for the organization, or sign \`gh\` in (gh auth login)`
+      : `GitHub refused the review (${res.status}): ${body.message ?? ''}`);
+  }
   const posted = { reviewId: Number(body.id ?? 0), url: `${job.result.pr_url}/files`, count: comments.length, dropped };
   job.posted = posted;
   persist(job);
